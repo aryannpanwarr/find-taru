@@ -319,9 +319,13 @@ function HiddenObjectButton({
         onFound(object.id);
       }}
     >
-      <ObjectSprite kind={object.kind} />
+      <span className="found-pop" />
     </button>
   );
+}
+
+function ObjectIcon({ object }: { object: HiddenObject }) {
+  return <img className="object-icon" src={object.iconSrc} alt="" draggable="false" />;
 }
 
 function TutorialCue() {
@@ -510,7 +514,7 @@ export default function App() {
           }}
         >
           <div className="scene-world" style={{ transform: worldTransform }}>
-            <SceneArt />
+            <img className="scene-image" src={level.sceneSrc} alt="" draggable="false" />
             {level.objects.map((object) => (
               <HiddenObjectButton
                 key={object.id}
@@ -580,7 +584,7 @@ export default function App() {
                     if (!found) setHintedId(object.id);
                   }}
                 >
-                  <ObjectSprite kind={object.kind} compact />
+                  <ObjectIcon object={object} />
                 </button>
               );
             })}

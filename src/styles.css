@@ -78,12 +78,18 @@ button {
   will-change: transform;
 }
 
-.scene-art {
+.scene-art,
+.scene-image {
   display: block;
   width: 900px;
   height: 1600px;
   filter: saturate(1.18) contrast(1.08) drop-shadow(0 0 0 rgba(0, 0, 0, 0));
   user-select: none;
+}
+
+.scene-image {
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .hidden-object {
@@ -102,12 +108,6 @@ button {
     filter 180ms ease;
 }
 
-.hidden-object .object-sprite {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 4px 1px rgba(31, 28, 45, 0.18));
-}
-
 .hidden-object:hover {
   scale: 1.1;
 }
@@ -118,13 +118,54 @@ button {
 }
 
 .hidden-object.is-found {
-  opacity: 0.12;
-  scale: 1.35;
-  filter: grayscale(1);
+  scale: 1.15;
 }
 
 .hidden-object.is-hinted {
   animation: targetPulse 900ms ease-in-out infinite;
+}
+
+.hidden-object.is-hinted::before {
+  position: absolute;
+  inset: -14px;
+  content: "";
+  border: 7px solid #81ec3f;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.82),
+    0 9px 20px rgba(38, 50, 74, 0.3);
+}
+
+.found-pop {
+  position: absolute;
+  inset: 50%;
+  display: block;
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hidden-object.is-found .found-pop {
+  opacity: 1;
+  background: rgba(20, 190, 112, 0.86);
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.8),
+    0 8px 18px rgba(38, 50, 74, 0.22);
+}
+
+.hidden-object.is-found .found-pop::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  content: "✓";
+  font-size: 34px;
+  font-weight: 1000;
+  text-shadow: 0 2px 0 rgba(21, 87, 58, 0.35);
 }
 
 .top-left,
@@ -506,6 +547,16 @@ button {
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+.object-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 2px rgba(31, 28, 45, 0.2));
+  pointer-events: none;
+  user-select: none;
 }
 
 @keyframes targetPulse {
